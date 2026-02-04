@@ -11,7 +11,9 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+/* FIXED CORS */
+app.use(cors({ origin: "*" }));
+
 app.use(express.json());
 
 // API Routes
@@ -20,7 +22,7 @@ app.use("/api/tasks", taskRoutes);
 
 // Test route for Render
 app.get("/", (req, res) => {
-  res.send("TaskFlow API is running 🚀 Server is running successfully");
+  res.send(" API is running ...Server is running successfully");
 });
 
 const PORT = process.env.PORT || 5000;
